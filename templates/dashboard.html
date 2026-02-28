@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style="text-align:center;">Welcome {{ user.username }}</h2>
+
+<div class="balance-box" style="text-align:center;">
+    Available Balance: ₹ {{ account.balance }}
+</div>
+
+<div class="atm-options">
+
+    <div class="option-row">
+        <div class="left-option">➜ Deposit</div>
+        <div class="right-option">Mini Statement ➜</div>
+    </div>
+
+    <div class="option-row">
+        <div class="left-option">➜ Withdraw</div>
+        <div class="right-option">Exit ➜</div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block left_buttons %}
+<a href="{% url 'deposit' %}">
+    <button>Deposit</button>
+</a>
+
+<a href="{% url 'withdraw' %}">
+    <button></button>
+</a>
+{% endblock %}
+
+{% block right_buttons %}
+<a href="#">
+    <button></button>
+</a>
+
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="logout-btn"></button>
+</form>
+{% endblock %}

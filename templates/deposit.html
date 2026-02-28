@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Deposit Money</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="number" name="amount" placeholder="Enter amount" required>
+    <button type="submit" class="btn">Confirm Deposit</button>
+</form>
+
+<a href="{% url 'dashboard' %}" class="btn">Back</a>
+
+{% endblock %}

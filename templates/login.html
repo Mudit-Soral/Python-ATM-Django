@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Enter Your PIN</h2>
+
+{% if form.errors %}
+    <p style="color:red;">Invalid Username or PIN. Try again.</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div style="margin-top:40px;">
+        <input type="text" 
+               name="username" 
+               placeholder="Enter Username"
+               required
+               style="padding:12px; width:70%; margin-bottom:20px; border-radius:6px; border:none;">
+    </div>
+
+    <div>
+        <input type="password" 
+               name="password" 
+               placeholder="Enter PIN"
+               required
+               style="padding:12px; width:70%; border-radius:6px; border:none;">
+    </div>
+
+    <div style="margin-top:40px;">
+        <button type="submit" 
+                style="padding:12px 40px; font-size:18px; background:#00ffcc; border:none; border-radius:8px; cursor:pointer;">
+            LOGIN
+        </button>
+    </div>
+</form>
+
+<!-- REGISTER OPTION -->
+<div style="margin-top:40px;">
+    <p>New User?</p>
+    <a href="{% url 'register' %}">
+        <button style="padding:10px 30px; background:#3498db; border:none; border-radius:8px; cursor:pointer;">
+            REGISTER
+        </button>
+    </a>
+</div>
+
+{% endblock %}
+
+{% block left_buttons %}
+<a href="{% url 'home' %}">
+    <button></button>
+</a>
+{% endblock %}

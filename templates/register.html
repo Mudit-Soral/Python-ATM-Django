@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Create New Account</h2>
+
+<form method="POST" style="margin-top:40px;">
+    {% csrf_token %}
+    
+    {{ form.as_p }}
+
+    <button type="submit"
+            style="padding:12px 40px; font-size:18px; background:#00ffcc; border:none; border-radius:8px; cursor:pointer;">
+        REGISTER
+    </button>
+</form>
+
+{% endblock %}
+
+{% block left_buttons %}
+<a href="{% url 'login' %}">
+    <button></button>
+</a>
+{% endblock %}
